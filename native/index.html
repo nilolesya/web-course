@@ -1,28 +1,55 @@
-<html>
-    <head></head>
-        <title> Форма авторизации </title>
-    <body>
-        <header>
-            <title>Форма авторизации</title>
-        </header>
-        <div> <!--тело между хедером и футером-->
-            <div> <!--типо коробочка-->
-                <b>Sign in</b>
-                <form action="/action_page.php" method="get">
-                    <button>Continue with Google</button>
-                    <button>Continue with Apple</button>
-                    or
-                    <input type="email">
-                    <input type="password">
-                    <a href ="#">Forgot password?</a>
-                    <input type="checkbox"><label>Keep me signed in</label>
-                    <button>Sign in</button>
-                </form>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма авторизации</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Мой Проект</h1>
+    </header>
+
+    <main class="main-content">
+        <div class="auth-container">
+            <h2>Sign in</h2>
+            
+            <div class="social-buttons">
+                <button type="button" class="social-btn" aria-label="Войти через Google">Continue with Google</button>
+                <button type="button" class="social-btn" aria-label="Войти через Apple">Continue with Apple</button>
             </div>
+            
+            <div class="divider">или</div>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required aria-required="true" placeholder="Введите email">
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" name="password" required minlength="6" aria-required="true" placeholder="Введите пароль">
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="keep-signed-in" name="keep-signed-in">
+                    <label for="keep-signed-in">Keep me signed in</label>
+                </div>
+
+                <a href="#" class="forgot-password">Forgot password?</a>
+
+                <button type="submit" class="submit-btn">Sign in</button>
+                <div id="message" class="message" aria-live="polite"></div>
+            </form>
         </div>
-        <footer>
-            <i>Футер</i>
-        </footer>
-        <img src="C:\Users\nilog\Downloads\Тт мем комментарии коты.jpg">
-    </body>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Мой Проект</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
 </html>
