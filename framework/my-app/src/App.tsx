@@ -5,7 +5,10 @@ import './App.css'; // Убедитесь, что этот файл сущест
 
 function App() {
   return (
-    <div className="app-wrapper" style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+    <div
+      className="app-wrapper"
+      style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}
+    >
       <Header />
       <main className="main-content">
         <LoginForm />

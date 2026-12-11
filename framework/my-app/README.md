@@ -1,75 +1,51 @@
-# React + TypeScript + Vite
+# Часть 2. Инфраструктура
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Как запустить
+*(Проверь названия скриптов в своём `package.json` и подставь актуальные)*
+1. Установить нужную версию Node.js (например, через `nvm` / `fnm` — см. `.nvmrc` и `engines` в `package.json`).
+2. Установить зависимости: `yarn install` (или ваш пакетный менеджер).
+3. Запуск dev-сервера: `yarn serve` (или `yarn dev` — укажи точное имя скрипта).
+4. Сборка: `yarn build`.
+5. Проверка типов: `yarn tsc --noEmit` (или скрипт из `package.json`).
+6. Линтер и форматтер: `yarn lint` / `yarn lint:fix` и `yarn format`.
+7. Тесты: `yarn test` / `yarn vitest run`.
 
-Currently, two official plugins are available:
+## Выбор менеджера пакетов
+Использую Yarn — привычнее по парам/проектам, быстро ставит пакеты и фиксирует точные версии в lock-файле (`yarn.lock`), плюс версию можно зафиксировать в `engines`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Фиксация версии Node.js
+Версию Node фиксирую через инструмент управления версиями (`nvm` / аналог, например `fnm` — допиши свой) и указываю требования в `engines` в `package.json`, чтобы проект не ломался из-за разных версий рантайма.
 
-## React Compiler
+## Конфигурация TypeScript (`tsconfig.json`)
+Включила строгую проверку типов (`strict: true`), чтобы ловить опечатки, `undefined` и несоответствие типов ещё до запуска кода, а не в браузере. Описала свои типы/интерфейсы для данных формы и состояния. В скрипты добавлена проверка `tsc --noEmit`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Выбор сборщика
+Взяла Vite — быстро поднимает dev-сервер, нормально работает с TypeScript и React «из коробки» и шустро собирает прод-бандл. Писать конфиг `webpack` с нуля под учебную форму смысла особо не было.
 
-## Expanding the ESLint configuration
+## Конфигурация линтера
+Взяла базовую конфигурацию линтера под проект/TS/React, чтобы не тратить время на изобретение велосипеда с нуля, и вынесла команды проверки и автофикса (`lint` и `lint:fix`).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Конфигурация форматтера
+Настроила форматтер под свой привычный стиль (кавычки, отступы, точки с запятой — проверь свой конфиг и напиши реальные значения), чтобы не спорить с оформлением руками и запускать автоформатирование командой `format`.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Выбор фреймворка для юнит-тестов
+Выбрала Vitest — хорошо дружит с Vite, быстро гоняет тесты и не требует долгой настройки окружения. Написала юнит-тесты на основную логику/проверки.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Часть 3. Фреймворк (React)
 
-```
+## Как запустить
+1. Перейти в папку проекта (например, `framework/my-app`).
+2. Установить зависимости: `yarn install`.
+3. Запустить dev-сервер: `yarn dev` (или `yarn serve`).
+4. Запустить тесты: `yarn vitest run` (или `yarn test`).
+5. Собрать проект: `yarn build`.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Стейт-менеджер: нужен ли и почему выбран такой вариант
+Взяла **Zustand**, потому что он простой, не требует лишней обвязки вроде провайдеров и легко держит состояние формы и статуса входа.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Разбивка на компоненты
+Разделила интерфейс на отдельные компоненты (например, шапка, подвал, сама форма логина), чтобы не сваливать всю разметку и логику в один файл и было проще править куски по отдельности.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+## Выбор библиотеки для тестирования компонентов
+Использую связку **Vitest + React Testing Library** (`+ user-event` / `jest-dom`, если подключила). Удобно проверять компонент так, как им пользуется человек (найти поле по подписи, ввести текст, кликнуть кнопку и проверить результат), а не завязываться на внутреннюю реализацию.
