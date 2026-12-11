@@ -1,7 +1,7 @@
 export const Header = () => {
   return (
     <header className="header">
-      <h1>Мой Проект</h1>
+      <h1>🐱 МЕМЫ ПРО КОТИКОВ 🐾</h1>
     </header>
   );
 };

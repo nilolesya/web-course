@@ -1,55 +1,102 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Форма авторизации</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мемы про котиков</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <header class="header">
-        <h1>Проект</h1>
-    </header>
+  <header class="header">
+    <h1 id="site-title">🐱 МЕМЫ ПРО КОТИКОВ 🐾</h1>
+  </header>
 
-    <main class="main-content">
-        <div class="auth-container">
-            <h2>Sign in</h2>
-            
-            <div class="social-buttons">
-                <button type="button" class="social-btn" aria-label="Войти через Google">Continue with Google</button>
-                <button type="button" class="social-btn" aria-label="Войти через Apple">Continue with Apple</button>
-            </div>
-            
-            <div class="divider">или</div>
-            
-            <form id="loginForm">
-                <div class="input-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required aria-required="true" placeholder="Введите email">
-                </div>
-                
-                <div class="input-group">
-                    <label for="password">Пароль</label>
-                    <input type="password" id="password" name="password" required minlength="6" aria-required="true" placeholder="Введите пароль">
-                </div>
+  <main class="main-content">
+    <div class="polaroid-layer" aria-hidden="true">
+      <figure class="polaroid p1">
+        <img src="images/cat1.jpg" alt="" />
+      </figure>
+      <figure class="polaroid p2">
+        <img src="images/cat2.jpg" alt="" />
+      </figure>
+      <figure class="polaroid p3">
+        <img src="images/cat3.jpg" alt="" />
+      </figure>
 
-                <div class="checkbox-group">
-                    <input type="checkbox" id="keep-signed-in" name="keep-signed-in">
-                    <label for="keep-signed-in">Keep me signed in</label>
-                </div>
+      <figure class="polaroid p4">
+        <img src="images/cat4.jpg" alt="" />
+      </figure>
+      <figure class="polaroid p5">
+        <img src="images/cat5.jpg" alt="" />
+      </figure>
+      <figure class="polaroid p6">
+        <img src="images/cat6.jpg" alt="" />
+      </figure>
+    </div>
 
-                <a href="#" class="forgot-password">Forgot password?</a>
+    <section class="auth-container" aria-labelledby="form-title">
+      <h2 id="form-title">Войти в Кот-Аккаунт</h2>
+      <p class="subtitle">Секретные мемасы ждут тебя!</p>
 
-                <button type="submit" class="submit-btn">Sign in</button>
-                <div id="message" class="message" aria-live="polite"></div>
-            </form>
+      <div class="social-buttons">
+        <button type="button" class="social-btn" aria-label="Войти через Google">
+          <span class="provider-icon" aria-hidden="true">G</span>
+          <span>Continue with Google</span>
+        </button>
+        <button type="button" class="social-btn" aria-label="Войти через Apple">
+          <span class="provider-icon" aria-hidden="true"></span>
+          <span>Continue with Apple</span>
+        </button>
+      </div>
+
+      <div class="divider"><span>или</span></div>
+
+      <form id="loginForm" novalidate>
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            aria-required="true"
+            placeholder="Введите email (например, kot@mail.ru)"
+          />
         </div>
-    </main>
 
-    <footer class="footer">
-        <p>&copy; 2026 Проект</p>
-    </footer>
+        <div class="input-group">
+          <label for="password">Пароль</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            minlength="6"
+            aria-required="true"
+            placeholder="Введите пароль (мин. 6 символов)"
+          />
+        </div>
 
-    <script src="script.js"></script>
+        <div class="form-row">
+          <label class="checkbox-group" for="keep-signed-in">
+            <input type="checkbox" id="keep-signed-in" name="keep-signed-in" />
+            <span>Оставаться в системе</span>
+          </label>
+          <a href="#" class="forgot-password">Забыли пароль?</a>
+        </div>
+
+        <button type="submit" class="submit-btn">Войти 🐾</button>
+        <p class="hint">Вход для котиков и их человеков</p>
+
+        <div id="message" class="message" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Мемы про котиков · Сделано с любовью и лапками</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 export const Footer = () => {
   return (
     <footer className="footer">
-      <p>&copy; 2026 Мой Проект</p>
+      <p>© 2026 Мемы про котиков · Сделано с любовью и лапками</p>
     </footer>
   );
 };

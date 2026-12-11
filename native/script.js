@@ -1,35 +1,69 @@
-// Именованная функция для обработки формы
-function handleFormSubmit(event) {
-    event.preventDefault(); // Останавливаем отправку формы
+const VALID_EMAIL = 'kot@mail.ru';
+const VALID_PASS = '123456';
 
-    const email = document.getElementById('email');
-    const password = document.getElementById('password');
-    const messageDiv = document.getElementById('message');
-    const form = document.getElementById('loginForm');
+function handleLoginSubmit(event) {
+  event.preventDefault();
 
-    // Проверка правильности (захардкожено для теста)
-    if (email.value === 'admin@mail.ru' && password.value === '123456') {
-        messageDiv.textContent = 'Успешный вход!';
-        messageDiv.style.color = 'green';
-        
-        // Сохранение данных (выбор обосновываем в README)
-        localStorage.setItem('savedEmail', email.value);
+  const emailInput = document.getElementById('email');
+  const passwordInput = document.getElementById('password');
+  const keepSignedIn = document.getElementById('keep-signed-in');
+  const messageEl = document.getElementById('message');
+  const container = document.querySelector('.auth-container');
+
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!email.includes('@') || password.length < 6) {
+    showError(messageEl, container, 'Проверь email и пароль (минимум 6 символов) 😿');
+    return;
+  }
+
+  if (email === VALID_EMAIL && password === VALID_PASS) {
+    messageEl.textContent = 'Мяу! Добро пожаловать в Кот-Аккаунт 😻';
+    messageEl.style.color = '#2b8a3e';
+
+    if (keepSignedIn.checked) {
+      localStorage.setItem('catUserEmail', email);
     } else {
-        messageDiv.textContent = 'Неверный логин или пароль';
-        messageDiv.style.color = 'red';
-        
-        // Добавляем анимацию дрожания
-        form.classList.add('shake');
-        
-        // Убираем анимацию через 400мс, чтобы ее можно было вызвать снова
-        setTimeout(() => {
-            form.classList.remove('shake');
-        }, 400);
+      sessionStorage.setItem('catUserEmail', email);
     }
+    spawnPaws(12);
+  } else {
+    showError(messageEl, container, 'Неверный логин или пароль! Кот не пускает 😾');
+  }
 }
 
-// Стрелочная функция для добавления обработчика событий
+function showError(messageEl, container, text) {
+  messageEl.textContent = text;
+  messageEl.style.color = '#c92a2a';
+  container.classList.remove('shake');
+  void container.offsetWidth;
+  container.classList.add('shake');
+}
+
+const spawnPaws = (count = 15) => {
+  const icons = ['🐾', '🐱', '🐟', '🧶'];
+  for (let i = 0; i < count; i += 1) {
+    const paw = document.createElement('span');
+    paw.className = 'falling-paw';
+    paw.textContent = icons[Math.floor(Math.random() * icons.length)];
+    paw.style.left = `${Math.random() * 95}vw`;
+    paw.style.animationDelay = `${Math.random() * 0.6}s`;
+    document.body.appendChild(paw);
+
+    setTimeout(() => paw.remove(), 3500);
+  }
+};
+
 document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('loginForm');
-    form.addEventListener('submit', handleFormSubmit);
+  const savedEmail = localStorage.getItem('catUserEmail');
+  if (savedEmail) {
+    document.getElementById('email').value = savedEmail;
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', handleLoginSubmit);
+  document.getElementById('site-title').addEventListener('click', () => spawnPaws(18));
+  document.querySelectorAll('.polaroid').forEach((card) => {
+    card.addEventListener('click', () => spawnPaws(6));
+  });
 });

@@ -1,107 +1,321 @@
-/* Селектор по тегу - сброс стилей */
+/* Селектор по тегу */
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f0f2f5;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #2c241d;
+  background-color: #f9eedc;
+  background-image: radial-gradient(#e5d2b3 2px, transparent 2px);
+  background-size: 28px 28px;
 }
 
-.header, .footer {
-    background-color: #333;
-    color: white;
-    text-align: center;
-    padding: 15px;
+.header,
+.footer {
+  background-color: #362c24;
+  color: #fff8ed;
+  text-align: center;
+  padding: 13px 20px;
 }
 
-/* Flexbox для центрирования */
+/* Селектор по идентификатору */
+#site-title {
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+/* Псевдокласс 1: :hover */
+#site-title:hover {
+  transform: scale(1.04);
+}
+
+.footer p {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* Flexbox для центрирования формы */
 .main-content {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 20px;
+  overflow: hidden;
 }
 
 .auth-container {
-    background: white;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    width: 100%;
-    max-width: 400px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 410px;
+  background: #ffffff;
+  padding: 32px 28px;
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(54, 44, 36, 0.14);
+  text-align: center;
+}
+
+.auth-container h2 {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: #7b7065;
+  font-size: 0.92rem;
+  margin-bottom: 20px;
+}
+
+.social-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.social-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #dfd7ce;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #2c241d;
+  font-size: 0.93rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.social-btn:hover {
+  background-color: #faf5ee;
+  border-color: #c8b8a6;
+}
+
+.provider-icon {
+  font-weight: 700;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: #9e9184;
+  font-size: 0.82rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #ebe3d9;
 }
 
 .input-group {
-    margin-bottom: 15px;
+  text-align: left;
+  margin-bottom: 14px;
 }
 
 .input-group label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 6px;
 }
 
 /* Селектор по атрибуту */
-input[type="email"], input[type="password"] {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+input[type='email'],
+input[type='password'] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dcd3c9;
+  border-radius: 8px;
+  font-size: 0.93rem;
+  background: #ffffff;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-input[type="email"]:focus, input[type="password"]:focus {
-    border-color: #007bff;
-    box-shadow: 0 0 5px rgba(0,123,255,0.5);
-    outline: none;
+/* Псевдокласс 2: :focus */
+input[type='email']:focus,
+input[type='password']:focus {
+  outline: none;
+  border-color: #f4be6c;
+  box-shadow: 0 0 0 3px rgba(244, 190, 108, 0.28);
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0 18px;
+  font-size: 0.86rem;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* Псевдокласс 3: :checked */
+.checkbox-group input:checked + span {
+  font-weight: 600;
+  color: #b56912;
+}
+
+.forgot-password {
+  color: #3a7bd5;
+  text-decoration: none;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
 }
 
 .submit-btn {
-    width: 100%;
-    padding: 10px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    margin-top: 10px;
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background: #f7c779;
+  color: #2c241d;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.15s ease;
 }
 
 .submit-btn:hover {
-    background-color: #0056b3;
+  background: #f1b758;
+}
+
+/* Псевдокласс 4: :active */
+.submit-btn:active {
+  transform: scale(0.98);
+}
+
+.hint {
+  margin-top: 9px;
+  font-size: 0.78rem;
+  color: #93867a;
 }
 
 .message {
-    margin-top: 10px;
-    font-size: 14px;
-    text-align: center;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 1.2em;
 }
 
-/* Анимация (keyframe) для дрожания при ошибке */
+/* Полароиды вокруг формы */
+.polaroid-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.polaroid {
+  position: absolute;
+  width: 185px; /* было 150px — делаем карточку шире */
+  background: #ffffff;
+  padding: 9px 9px 14px;
+  border-radius: 3px;
+  box-shadow: 0 10px 24px rgba(54, 44, 36, 0.14);
+  text-align: center;
+  pointer-events: auto;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.polaroid:hover {
+  transform: scale(1.07) rotate(0deg) !important;
+  box-shadow: 0 16px 32px rgba(54, 44, 36, 0.22);
+  z-index: 3;
+}
+
+.polaroid img {
+  width: 100%;
+  height: 150px; /* было 118px — увеличиваем высоту самого фото */
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid figcaption {
+  margin-top: 8px;
+  font-family: 'Comic Sans MS', 'Segoe Print', cursive, sans-serif;
+  font-size: 0.82rem; /* было 0.76rem */
+  color: #4a4037;
+}
+
+.p1 { top: 6%; left: 6%; transform: rotate(-6deg); }
+.p2 { top: 39%; left: 15%; transform: rotate(5deg); }
+.p3 { bottom: 6%; left: 7%; transform: rotate(-4deg); }
+
+.p4 { top: 7%; right: 15%; transform: rotate(6deg); }
+.p5 { top: 34%; right: 5%; transform: rotate(-5deg); }
+.p6 { bottom: 7%; right: 8%; transform: rotate(4deg); }
+
+/* Keyframes: тряска при ошибке и падающие лапки */
 @keyframes shake {
-    0% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    50% { transform: translateX(5px); }
-    75% { transform: translateX(-5px); }
-    100% { transform: translateX(0); }
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-6px); }
 }
 
 .shake {
-    animation: shake 0.4s ease-in-out;
-    border-color: red !important;
+  animation: shake 0.35s ease-in-out;
 }
 
-/* Media queries для мобилок */
+@keyframes pawFall {
+  0% {
+    transform: translateY(-40px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.falling-paw {
+  position: fixed;
+  top: 0;
+  font-size: 26px;
+  pointer-events: none;
+  z-index: 999;
+  animation: pawFall 2.8s linear forwards;
+}
+
+@media (max-width: 1080px) {
+  .polaroid-layer {
+    display: none;
+  }
+}
+
 @media (max-width: 480px) {
-    .auth-container {
-        padding: 15px;
-    }
+  .auth-container {
+    padding: 24px 18px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
 }
